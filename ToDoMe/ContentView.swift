@@ -8,19 +8,34 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State var items: [String] = []
+    @State var taskName: String = ""
+
+    func addTask() {
+        items.append(taskName)
+    }
+    
     var body: some View {
+        
+        
+        
         VStack {
             VStack {
                 
                 Text("Список задач")
                     .font(.title)
-                @State var task = ""
-                Text("Название задачи")
+                List(items, id: \.self) {
+                    Text($0)
+                }
                 }
             }
+        Spacer()
             HStack {
-                Button("+ Добавить задачу") {
-                    print("Нажата кнопка добавления задачи")
+                TextField("Название задачи", text: $taskName)
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                Button(" + ") {
+                    addTask()
             }
                 .buttonStyle(.bordered)
         }
